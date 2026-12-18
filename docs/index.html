@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppliedSDLC Template — Activity-Based SDLC Learning</title>
+  <meta name="description" content="Activity-based learning template demonstrating the traditional Software Development Life Cycle (SDLC) with C, Unity tests, and GitHub Actions CI quality gates." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Applied<span>SDLC</span> Template</div>
+      <nav class="nav-links">
+        <a href="#phases">SDLC Phases</a>
+        <a href="#ci">Quality Gates</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/prithvisekhar/AppliedSDLC_Template" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Activity-Based Learning &bull; C + GitHub Actions</span>
+      <h1>Learn Structured SDLC Through Practice</h1>
+      <p class="lead">
+        <strong>AppliedSDLC_Template</strong> is a hands-on starter repository that walks learners through
+        Requirements, Design, Implementation, and Test Planning using a modular C Calculator application
+        backed by automated CI quality gates.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/prithvisekhar/AppliedSDLC_Template" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn" href="https://github.com/prithvisekhar/AppliedSDLC_Template/issues" target="_blank" rel="noopener">Browse Open Issues</a>
+      </div>
+    </section>
+
+    <section id="phases">
+      <h2>The 4-Phase SDLC Structure</h2>
+      <p class="section-sub">Every folder maps directly to a core engineering phase so learners build traceability from problem statement to verified code.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-num">Phase 01</div>
+          <h3><code>1_Requirements/</code></h3>
+          <p>Capture research, SWOT analysis, 4W's &amp; 1H, cost/timeline, and numbered High-Level &amp; Low-Level Requirements (HLR/LLR).</p>
+        </article>
+        <article class="card">
+          <div class="card-num">Phase 02</div>
+          <h3><code>2_Design/</code></h3>
+          <p>Model High-Level Design (HLD) and Low-Level Design (LLD) structural and behavioural diagrams before coding.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">Phase 03</div>
+          <h3><code>3_Implementation/</code></h3>
+          <p>Modular C headers (<code>inc/</code>), source (<code>src/</code>), CLI runner (<code>project_main.c</code>), Unity unit tests (<code>test/</code>), and <code>Makefile</code>.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">Phase 04</div>
+          <h3><code>4_TestPlan/</code></h3>
+          <p>Document High-Level and Low-Level test matrices covering Requirement, Scenario, and Boundary-based verification.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ci">
+      <h2>Automated Quality Gates</h2>
+      <p class="section-sub">Six GitHub Actions workflows run on pushes and pull requests to <code>main</code> to enforce engineering discipline.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Workflow</th>
+              <th>Tool</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>c-cpp.yml</code></td>
+              <td>GCC + Make</td>
+              <td>Verifies clean compilation of the calculator application</td>
+            </tr>
+            <tr>
+              <td><code>unity.yml</code></td>
+              <td>Unity Test Framework</td>
+              <td>Executes unit tests in <code>test_calculator_operations.c</code></td>
+            </tr>
+            <tr>
+              <td><code>cppcheck.yml</code></td>
+              <td>Cppcheck</td>
+              <td>Performs static code analysis on <code>3_Implementation</code></td>
+            </tr>
+            <tr>
+              <td><code>CodeQuality_Dynamic.yml</code></td>
+              <td>Valgrind</td>
+              <td>Checks the test binary for memory leaks and invalid memory access</td>
+            </tr>
+            <tr>
+              <td><code>gcov.yml</code></td>
+              <td>gcovr</td>
+              <td>Measures line/branch test coverage via <code>make coverageCheck</code></td>
+            </tr>
+            <tr>
+              <td><code>gitinspector.yml</code></td>
+              <td>GitInspector</td>
+              <td>Tracks commit and contribution metrics across the repository</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Local Quick Start</h2>
+      <p class="section-sub">Clone the repository and build/test the C Calculator module in a Linux, WSL, or MSYS2 environment.</p>
+      <pre><code>git clone https://github.com/prithvisekhar/AppliedSDLC_Template.git
+cd AppliedSDLC_Template/3_Implementation
+
+make all     # Compile Calculator binary
+make test    # Run Unity unit tests
+make run     # Launch interactive CLI calculator
+make clean   # Remove build artifacts</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Maintained by <a href="https://github.com/prithvisekhar" target="_blank" rel="noopener">prithvisekhar</a> &bull;
+      Licensed under the terms in <a href="https://github.com/prithvisekhar/AppliedSDLC_Template/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.
+    </div>
+  </footer>
+</body>
+</html>
