@@ -21,8 +21,9 @@ An activity-based learning template demonstrating a structured **Software Develo
 | [`2_Design/`](2_Design/Readme.md) | System Design | High-Level Design (HLD) and Low-Level Design (LLD) structural & behavioural diagrams |
 | [`3_Implementation/`](3_Implementation/Readme.md) | Implementation & Build | Modular C source (`inc/`, `src/`), CLI entry point (`project_main.c`), Unity unit tests (`test/`, `unity/`), and `Makefile` |
 | [`4_TestPlan/`](4_TestPlan/readme.md) | Test Planning | High-Level and Low-Level test plan matrices (Requirement, Scenario, and Boundary-based) |
+| [`AI_DLC/`](AI_DLC/README.md) | AI-DLC & SDD Lab | Side-by-side comparison of Traditional SDLC vs. AI-DLC, SDD best practices, worked specs, and PR workflow |
 | [`.github/workflows/`](.github/workflows/) | CI/CD & Quality Gates | Automated build, Cppcheck, Valgrind, Unity test runner, gcovr coverage, and GitInspector |
-| [`docs/`](docs/index.html) | Project Portal | GitHub Pages site explaining the project architecture, workflows, and learning path |
+| [`docs/`](docs/index.html) | Project Portal | GitHub Pages site explaining the project architecture, SDLC vs. AI-DLC workflows, and learning path |
 
 ---
 
@@ -68,6 +69,20 @@ Every push and pull request targeting `main` triggers six automated checks:
 3. **Model Design (`2_Design/`)** with structural and behavioural diagrams mapped to your requirements.
 4. **Implement & Test (`3_Implementation/`, `4_TestPlan/`)** with modular headers/sources, Unity unit tests, and traceable test IDs.
 5. **Verify via CI** — push to GitHub and ensure all build, static, dynamic, and coverage checks pass.
+
+---
+
+## Traditional SDLC vs. AI-DLC Learning Path
+
+This repository intentionally preserves both paradigms so learners can compare them directly:
+
+1. **Explore Traditional SDLC (`1_Requirements/` → `4_TestPlan/`):** See how sequential phase folders organize requirements, design, C implementation, and test plans.
+2. **Explore AI-DLC & SDD ([`AI_DLC/`](AI_DLC/README.md)):**
+   - [Traditional SDLC vs. AI-DLC Comparison](AI_DLC/SDLC_vs_AIDLC_Comparison.md) — what changes and **what remains essential**.
+   - [Spec-Driven Development (SDD) Best Practices](AI_DLC/SDD_Best_Practices.md) — writing testable specs before coding.
+   - [Worked Calculator Spec](AI_DLC/specs/calculator.spec.md) — turning `TBD` templates into verifiable contracts.
+   - [Branch → Review → PR → Merge Workflow](AI_DLC/workflows/branch_review_pr_merge.md) — practicing disciplined AI-assisted delivery.
+3. **Practice on Open Issues:** Pick a tagged issue from [GitHub Issues](https://github.com/prithvisekhar/AppliedSDLC_Template/issues) and evolve it via a spec-driven Pull Request.
 
 ---
 

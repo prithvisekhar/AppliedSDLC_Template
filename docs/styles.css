@@ -208,6 +208,33 @@ h2 {
   font-size: 0.85em;
 }
 
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.list-clean {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.list-clean li {
+  margin-bottom: 6px;
+}
+
+.pill-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.pill-accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .table-wrap {
   overflow-x: auto;
   background: var(--surface);

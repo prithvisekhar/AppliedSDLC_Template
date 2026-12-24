@@ -13,6 +13,8 @@
       <div class="brand">Applied<span>SDLC</span> Template</div>
       <nav class="nav-links">
         <a href="#phases">SDLC Phases</a>
+        <a href="#aidlc">SDLC vs. AI-DLC</a>
+        <a href="#sdd">SDD Best Practices</a>
         <a href="#ci">Quality Gates</a>
         <a href="#quickstart">Quick Start</a>
         <a href="https://github.com/prithvisekhar/AppliedSDLC_Template" target="_blank" rel="noopener">GitHub Repo</a>
@@ -58,6 +60,77 @@
           <div class="card-num">Phase 04</div>
           <h3><code>4_TestPlan/</code></h3>
           <p>Document High-Level and Low-Level test matrices covering Requirement, Scenario, and Boundary-based verification.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="aidlc">
+      <h2>Traditional SDLC vs. AI-DLC</h2>
+      <p class="section-sub">Compare how classic phase-based engineering evolves into AI-Driven Development Lifecycle (AI-DLC) workflows—and what fundamentals remain unchanged.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Traditional SDLC</th>
+              <th>AI-DLC + SDD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Requirements</td>
+              <td>Static markdown templates (<code>1_Requirements/</code>), often left <code>TBD</code></td>
+              <td>Executable, testable specs (<code>AI_DLC/specs/*.spec.md</code>) with explicit contracts &amp; non-goals</td>
+            </tr>
+            <tr>
+              <td>Design</td>
+              <td>Manual HLD/LLD diagrams (<code>2_Design/</code>)</td>
+              <td>Architecture-as-context: Mermaid diagrams &amp; clear module boundaries for humans and agents</td>
+            </tr>
+            <tr>
+              <td>Implementation</td>
+              <td>Manual coding in <code>3_Implementation/</code></td>
+              <td>Human-in-the-loop agentic coding on small, spec-scoped feature branches</td>
+            </tr>
+            <tr>
+              <td>Verification</td>
+              <td>Manual test plan tables (<code>4_TestPlan/</code>) + Unity tests</td>
+              <td>1:1 spec-to-test traceability + automated CI (<code>cppcheck</code>, <code>valgrind</code>, <code>gcovr</code>)</td>
+            </tr>
+            <tr>
+              <td>Delivery</td>
+              <td>Ad-hoc commits</td>
+              <td>Disciplined <strong>Branch → Review → PR → Merge</strong> with human accountability</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sdd">
+      <h2>What Remains &amp; SDD Best Practices</h2>
+      <p class="section-sub">AI accelerates code generation, but engineering discipline shifts upstream into specifications and downstream into verification.</p>
+      <div class="two-col">
+        <article class="card">
+          <div class="card-num pill-ok">What Remains Essential</div>
+          <h3>Timeless Engineering Fundamentals</h3>
+          <ul class="list-clean">
+            <li>Clear problem definition and explicit non-goals before coding</li>
+            <li>Modular separation of pure logic (<code>src/</code>) from CLI I/O (<code>project_main.c</code>)</li>
+            <li>Boundary &amp; error thinking (e.g., divide-by-zero, invalid input)</li>
+            <li>Deterministic CI gates (<code>gcc</code>, Unity, Cppcheck, Valgrind, gcovr)</li>
+            <li>Human code review and final merge ownership</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-num pill-accent">SDD Best Practices</div>
+          <h3>Spec-Driven Development Loop</h3>
+          <ul class="list-clean">
+            <li><strong>Intent → Spec → Plan → Implement → Verify</strong> in small PRs</li>
+            <li>Assign traceable IDs (<code>SPEC-CALC-01..05</code>) mapped to Unity tests</li>
+            <li>Define edge cases and failure contracts up front—avoid "vibe coding"</li>
+            <li>Use <a href="https://github.com/prithvisekhar/AppliedSDLC_Template/tree/main/AI_DLC" target="_blank" rel="noopener"><code>AI_DLC/</code> guides</a> to practice on open issues</li>
+          </ul>
         </article>
       </div>
     </section>
