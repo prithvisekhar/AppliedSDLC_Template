@@ -50,3 +50,9 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
+# Build output, coverage data and local secrets
+build/
+*.gcno
+*.gcda
+.env
