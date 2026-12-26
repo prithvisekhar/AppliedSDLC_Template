@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   cppcheck:
 
@@ -16,4 +19,4 @@ jobs:
     - name: Install cppcheck
       run: sudo apt -y install cppcheck
     - name: Run cppcheck
-      run: cppcheck 3_Implementation
+      run: cppcheck --error-exitcode=1 -I 3_Implementation/inc 3_Implementation/src 3_Implementation/test 3_Implementation/project_main.c
