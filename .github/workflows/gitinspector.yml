@@ -19,25 +19,21 @@ jobs:
       with:
         fetch-depth: '0'
         persist-credentials: false
-    - name: Install python
-      run: sudo apt -y install python
     - name: Install gitinspector
       run: | 
         pushd ~ &> /dev/null
         git clone https://github.com/ejwa/gitinspector.git
         cd gitinspector
         git checkout --detach aedfb48d5cf921ecb1e39a99f746d9ed5bc6756e
-        echo "export PATH=$(pwd):"'$PATH' >> ~/.profile
         popd &> /dev/null
     - name: Run gitinspector
       run: |
-        source ~/.profile
         export PYTHONIOENCODING=utf-8
-        gitinspector.py --version
+        python3 ~/gitinspector/gitinspector.py --version
         echo "Running for commit : $GITHUB_SHA"
         echo "============ Git Inspector ==========="
-        gitinspector.py -wTHl --format=text -f c,h,md,yml,* -x file:Traditional_SDLC/3_Implementation/unity -x file:doc .
-        gitinspector.py -wTHl --format=html -f c,h,md,yml,* -x file:Traditional_SDLC/3_Implementation/unity -x file:doc . > ~/result.html
+        python3 ~/gitinspector/gitinspector.py -wTHl --format=text -f c,h,md,yml,* -x file:Traditional_SDLC/3_Implementation/unity -x file:doc .
+        python3 ~/gitinspector/gitinspector.py -wTHl --format=html -f c,h,md,yml,* -x file:Traditional_SDLC/3_Implementation/unity -x file:doc . > ~/result.html
         echo "======================================"
    #If using gihub io pages feature
    # - name : Update Results to gh-pages
