@@ -45,6 +45,10 @@ Assign short IDs (`SPEC-CALC-01` .. `SPEC-CALC-05`) and reference them in:
 - Never mix unrelated refactors with feature work.
 - One issue/spec per branch → review → PR → merge.
 
+### 6. Keep Specs Honest with Living Documentation Rules
+- Add YAML frontmatter with `watch-paths` and `status` (`Skeleton | Draft | Reviewed | Stale`) so docs flag staleness when watched code changes.
+- Tag claims with `[Code]`, `[Config]`, or `[Doc]`, mark gaps as `"Not Evidenced"`, and **never auto-mark AI-generated docs as `Reviewed`** (see [`Living_Docs_Practices.md`](Living_Docs_Practices.md)).
+
 ---
 
 ## Common Anti-Patterns to Avoid

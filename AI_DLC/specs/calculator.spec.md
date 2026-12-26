@@ -1,3 +1,17 @@
+---
+title: Modular C Calculator Specification (SPEC-CALC)
+status: Draft
+confidence: High
+owner-role: Engineering Lead
+last-updated: 2026-12-26
+watch-paths:
+  - 3_Implementation/inc/calculator_operations.h
+  - 3_Implementation/src/calculator_operations.c
+  - 3_Implementation/project_main.c
+  - 3_Implementation/test/test_calculator_operations.c
+audience: [Engineers, Learners]
+---
+
 # Specification: Modular C Calculator (`SPEC-CALC`)
 
 > **Status:** Reference Example (maps to `3_Implementation/`)  

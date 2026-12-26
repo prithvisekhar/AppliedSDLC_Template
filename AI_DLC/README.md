@@ -16,7 +16,9 @@ In traditional SDLC (`1_Requirements/` → `2_Design/` → `3_Implementation/` �
 |---|---|
 | [`SDLC_vs_AIDLC_Comparison.md`](SDLC_vs_AIDLC_Comparison.md) | Phase-by-phase comparison of Traditional SDLC vs. AI-DLC mapped to this repository, including **what remains unchanged** |
 | [`SDD_Best_Practices.md`](SDD_Best_Practices.md) | Practical guide to **Spec-Driven Development (SDD)**: Intent → Spec → Plan → Implement → Verify |
+| [`Living_Docs_Practices.md`](Living_Docs_Practices.md) | Living documentation rules (`watch-paths`, Impact Map, Evidence Tagging, Effort Budgets, Human Approval) |
 | [`specs/calculator.spec.md`](specs/calculator.spec.md) | Worked SDD specification for the Calculator module (`3_Implementation/`), showing acceptance criteria & edge-case contracts |
+| [`decisions/ADR-0001-template.md`](decisions/ADR-0001-template.md) | Architecture Decision Record (ADR) template for capturing key design trade-offs |
 | [`workflows/branch_review_pr_merge.md`](workflows/branch_review_pr_merge.md) | End-to-end **Branch → Review → PR → Merge** workflow for AI-assisted contributions |
 
 ---
