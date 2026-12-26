@@ -5,17 +5,17 @@ confidence: High
 owner-role: Engineering Lead
 last-updated: 2026-12-26
 watch-paths:
-  - 3_Implementation/inc/calculator_operations.h
-  - 3_Implementation/src/calculator_operations.c
-  - 3_Implementation/project_main.c
-  - 3_Implementation/test/test_calculator_operations.c
+  - Traditional_SDLC/3_Implementation/inc/calculator_operations.h
+  - Traditional_SDLC/3_Implementation/src/calculator_operations.c
+  - Traditional_SDLC/3_Implementation/project_main.c
+  - Traditional_SDLC/3_Implementation/test/test_calculator_operations.c
 audience: [Engineers, Learners]
 ---
 
 # Specification: Modular C Calculator (`SPEC-CALC`)
 
-> **Status:** Reference Example (maps to `3_Implementation/`)  
-> **Goal:** Demonstrate how a traditional `TBD` requirement in `1_Requirements/Readme.md` translates into an actionable **Spec-Driven Development (SDD)** contract.
+> **Status:** Reference Example (maps to `Traditional_SDLC/3_Implementation/`)  
+> **Goal:** Demonstrate how a traditional `TBD` requirement in `Traditional_SDLC/1_Requirements/Readme.md` translates into an actionable **Spec-Driven Development (SDD)** contract.
 
 ---
 
@@ -44,9 +44,9 @@ Provide a modular, CLI-driven integer calculator in C supporting basic arithmeti
 ## 3. Quality & Portability Constraints
 
 - **Portability:** Must use standard C library headers (`<stdio.h>`, `<stdlib.h>`). Avoid OS-specific headers such as `<stdio_ext.h>` (tracked in Issue `#4`).
-- **Build:** `make -C 3_Implementation all` and `make -C 3_Implementation test` must exit `0`.
-- **Static Analysis:** `cppcheck 3_Implementation` reports zero errors.
-- **Dynamic Analysis:** `valgrind ./3_Implementation/build/Test_Calculator.out` reports zero memory leaks or invalid reads/writes.
+- **Build:** `make -C Traditional_SDLC/3_Implementation all` and `make -C Traditional_SDLC/3_Implementation test` must exit `0`.
+- **Static Analysis:** `cppcheck Traditional_SDLC/3_Implementation` reports zero errors.
+- **Dynamic Analysis:** `valgrind ./Traditional_SDLC/3_Implementation/build/Test_Calculator.out` reports zero memory leaks or invalid reads/writes.
 
 ---
 
@@ -54,8 +54,8 @@ Provide a modular, CLI-driven integer calculator in C supporting basic arithmeti
 
 | Spec ID | Verification Method | Test Target |
 |---|---|---|
-| `SPEC-CALC-01` | Unity unit test | `test_add()` in `3_Implementation/test/test_calculator_operations.c` |
-| `SPEC-CALC-02` | Unity unit test | `test_subtract()` in `3_Implementation/test/test_calculator_operations.c` |
-| `SPEC-CALC-03` | Unity unit test | `test_multiply()` in `3_Implementation/test/test_calculator_operations.c` |
-| `SPEC-CALC-04` | Unity unit test | `test_divide()` in `3_Implementation/test/test_calculator_operations.c` |
-| `SPEC-CALC-05` | CLI / unit test | `valid_operation()` in `3_Implementation/project_main.c` |
+| `SPEC-CALC-01` | Unity unit test | `test_add()` in `Traditional_SDLC/3_Implementation/test/test_calculator_operations.c` |
+| `SPEC-CALC-02` | Unity unit test | `test_subtract()` in `Traditional_SDLC/3_Implementation/test/test_calculator_operations.c` |
+| `SPEC-CALC-03` | Unity unit test | `test_multiply()` in `Traditional_SDLC/3_Implementation/test/test_calculator_operations.c` |
+| `SPEC-CALC-04` | Unity unit test | `test_divide()` in `Traditional_SDLC/3_Implementation/test/test_calculator_operations.c` |
+| `SPEC-CALC-05` | CLI / unit test | `valid_operation()` in `Traditional_SDLC/3_Implementation/project_main.c` |

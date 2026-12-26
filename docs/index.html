@@ -39,26 +39,26 @@
 
     <section id="phases">
       <h2>The 4-Phase SDLC Structure</h2>
-      <p class="section-sub">Every folder maps directly to a core engineering phase so learners build traceability from problem statement to verified code.</p>
+      <p class="section-sub">Each folder under <code>Traditional_SDLC/</code> maps to a core engineering phase so learners build traceability from problem statement to verified code. <code>AI_DLC/</code> holds the spec-driven track, and <code>Common/</code> holds the practices both share: Git setup, documentation, issues, CI/CD, security and maintenance.</p>
       <div class="grid">
         <article class="card">
           <div class="card-num">Phase 01</div>
-          <h3><code>1_Requirements/</code></h3>
+          <h3><code>Traditional_SDLC/1_Requirements/</code></h3>
           <p>Capture research, SWOT analysis, 4W's &amp; 1H, cost/timeline, and numbered High-Level &amp; Low-Level Requirements (HLR/LLR).</p>
         </article>
         <article class="card">
           <div class="card-num">Phase 02</div>
-          <h3><code>2_Design/</code></h3>
+          <h3><code>Traditional_SDLC/2_Design/</code></h3>
           <p>Model High-Level Design (HLD) and Low-Level Design (LLD) structural and behavioural diagrams before coding.</p>
         </article>
         <article class="card">
           <div class="card-num">Phase 03</div>
-          <h3><code>3_Implementation/</code></h3>
+          <h3><code>Traditional_SDLC/3_Implementation/</code></h3>
           <p>Modular C headers (<code>inc/</code>), source (<code>src/</code>), CLI runner (<code>project_main.c</code>), Unity unit tests (<code>test/</code>), and <code>Makefile</code>.</p>
         </article>
         <article class="card">
           <div class="card-num">Phase 04</div>
-          <h3><code>4_TestPlan/</code></h3>
+          <h3><code>Traditional_SDLC/4_TestPlan/</code></h3>
           <p>Document High-Level and Low-Level test matrices covering Requirement, Scenario, and Boundary-based verification.</p>
         </article>
       </div>
@@ -79,22 +79,22 @@
           <tbody>
             <tr>
               <td>Requirements</td>
-              <td>Static markdown templates (<code>1_Requirements/</code>), often left <code>TBD</code></td>
+              <td>Static markdown templates (<code>Traditional_SDLC/1_Requirements/</code>), often left <code>TBD</code></td>
               <td>Executable, testable specs (<code>AI_DLC/specs/*.spec.md</code>) with explicit contracts &amp; non-goals</td>
             </tr>
             <tr>
               <td>Design</td>
-              <td>Manual HLD/LLD diagrams (<code>2_Design/</code>)</td>
+              <td>Manual HLD/LLD diagrams (<code>Traditional_SDLC/2_Design/</code>)</td>
               <td>Architecture-as-context: Mermaid diagrams &amp; clear module boundaries for humans and agents</td>
             </tr>
             <tr>
               <td>Implementation</td>
-              <td>Manual coding in <code>3_Implementation/</code></td>
+              <td>Manual coding in <code>Traditional_SDLC/3_Implementation/</code></td>
               <td>Human-in-the-loop agentic coding on small, spec-scoped feature branches</td>
             </tr>
             <tr>
               <td>Verification</td>
-              <td>Manual test plan tables (<code>4_TestPlan/</code>) + Unity tests</td>
+              <td>Manual test plan tables (<code>Traditional_SDLC/4_TestPlan/</code>) + Unity tests</td>
               <td>1:1 spec-to-test traceability + automated CI (<code>cppcheck</code>, <code>valgrind</code>, <code>gcovr</code>)</td>
             </tr>
             <tr>
@@ -163,7 +163,7 @@
             <tr>
               <td><code>cppcheck.yml</code></td>
               <td>Cppcheck</td>
-              <td>Performs static code analysis on <code>3_Implementation</code></td>
+              <td>Performs static code analysis on <code>Traditional_SDLC/3_Implementation</code></td>
             </tr>
             <tr>
               <td><code>CodeQuality_Dynamic.yml</code></td>
@@ -189,7 +189,7 @@
       <h2>Local Quick Start</h2>
       <p class="section-sub">Clone the repository and build/test the C Calculator module in a Linux, WSL, or MSYS2 environment.</p>
       <pre><code>git clone https://github.com/prithvisekhar/AppliedSDLC_Template.git
-cd AppliedSDLC_Template/3_Implementation
+cd AppliedSDLC_Template/Traditional_SDLC/3_Implementation
 
 make all     # Compile Calculator binary
 make test    # Run Unity unit tests

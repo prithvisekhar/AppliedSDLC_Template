@@ -19,4 +19,4 @@ jobs:
     - name: Install cppcheck
       run: sudo apt -y install cppcheck
     - name: Run cppcheck
-      run: cppcheck --error-exitcode=1 -I 3_Implementation/inc 3_Implementation/src 3_Implementation/test 3_Implementation/project_main.c
+      run: cppcheck --error-exitcode=1 -I Traditional_SDLC/3_Implementation/inc Traditional_SDLC/3_Implementation/src Traditional_SDLC/3_Implementation/test Traditional_SDLC/3_Implementation/project_main.c

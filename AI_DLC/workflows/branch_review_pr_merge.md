@@ -32,8 +32,8 @@ git checkout -b feat/your-topic
 - Check for unintended edits, dead code, or duplicated logic.
 - Run build & tests locally (if `gcc`/`make` are available):
   ```bash
-  make -C 3_Implementation all
-  make -C 3_Implementation test
+  make -C Traditional_SDLC/3_Implementation all
+  make -C Traditional_SDLC/3_Implementation test
   ```
 
 ### 5. Open a Pull Request

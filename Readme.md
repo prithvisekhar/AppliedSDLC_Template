@@ -15,15 +15,17 @@ An activity-based learning template demonstrating a structured **Software Develo
 
 ## Repository Structure
 
-| Folder | SDLC Phase | Description |
-|---|---|---|
-| [`1_Requirements/`](1_Requirements/Readme.md) | Requirements & Analysis | Problem statement, research, SWOT analysis, 4W's & 1H, High-Level & Low-Level Requirements |
-| [`2_Design/`](2_Design/Readme.md) | System Design | High-Level Design (HLD) and Low-Level Design (LLD) structural & behavioural diagrams |
-| [`3_Implementation/`](3_Implementation/Readme.md) | Implementation & Build | Modular C source (`inc/`, `src/`), CLI entry point (`project_main.c`), Unity unit tests (`test/`, `unity/`), and `Makefile` |
-| [`4_TestPlan/`](4_TestPlan/readme.md) | Test Planning | High-Level and Low-Level test plan matrices (Requirement, Scenario, and Boundary-based) |
-| [`AI_DLC/`](AI_DLC/README.md) | AI-DLC & SDD Lab | Side-by-side comparison of Traditional SDLC vs. AI-DLC, SDD best practices, worked specs, and PR workflow |
-| [`.github/workflows/`](.github/workflows/) | CI/CD & Quality Gates | Automated build, Cppcheck, Valgrind, Unity test runner, gcovr coverage, and GitInspector |
-| [`docs/`](docs/index.html) | Project Portal | GitHub Pages site explaining the project architecture, SDLC vs. AI-DLC workflows, and learning path |
+| Folder | Contents |
+|---|---|
+| [`Traditional_SDLC/`](Traditional_SDLC/README.md) | The four phase folders below |
+| [`Traditional_SDLC/1_Requirements/`](Traditional_SDLC/1_Requirements/Readme.md) | Problem statement, research, SWOT, 4W's & 1H, High-Level & Low-Level Requirements |
+| [`Traditional_SDLC/2_Design/`](Traditional_SDLC/2_Design/Readme.md) | High-Level and Low-Level Design diagrams |
+| [`Traditional_SDLC/3_Implementation/`](Traditional_SDLC/3_Implementation/Readme.md) | C source (`inc/`, `src/`), `project_main.c`, Unity tests and `Makefile` |
+| [`Traditional_SDLC/4_TestPlan/`](Traditional_SDLC/4_TestPlan/readme.md) | High-Level and Low-Level test plan matrices |
+| [`AI_DLC/`](AI_DLC/README.md) | AI-DLC and spec-driven development: comparison, SDD guide, specs, ADRs, PR workflow |
+| [`Common/`](Common/README.md) | Practices for both: Git setup, documentation, issues, CI/CD, security, maintenance, agent files |
+| [`.github/workflows/`](.github/workflows/) | Automated build, Cppcheck, Valgrind, Unity test runner, gcovr coverage, and GitInspector |
+| [`docs/`](docs/index.html) | GitHub Pages site explaining the project architecture, SDLC vs. AI-DLC workflows, and learning path |
 
 ---
 
@@ -32,7 +34,7 @@ An activity-based learning template demonstrating a structured **Software Develo
 Requires `gcc` and `make` (Linux / WSL / MSYS2):
 
 ```bash
-cd 3_Implementation
+cd Traditional_SDLC/3_Implementation
 
 # Build the calculator executable
 make all
@@ -55,7 +57,7 @@ Every push and pull request targeting `main` triggers six automated checks:
 
 1. **Build (`c-cpp.yml`)** — Compiles `project_main.c` and `src/calculator_operations.c` via `make all`.
 2. **Unit Testing (`unity.yml`)** — Runs the Unity test suite (`test/test_calculator_operations.c`) via `make test`.
-3. **Static Analysis (`cppcheck.yml`)** — Scans `3_Implementation` with `cppcheck` for static defects.
+3. **Static Analysis (`cppcheck.yml`)** — Scans `Traditional_SDLC/3_Implementation` with `cppcheck` for static defects.
 4. **Dynamic Analysis (`CodeQuality_Dynamic.yml`)** — Executes `Test_Calculator.out` under `valgrind` to detect memory leaks and invalid accesses.
 5. **Code Coverage (`gcov.yml`)** — Compiles with coverage instrumentation (`make coverageCheck`) and reports coverage via `gcovr`.
 6. **Contribution Check (`gitinspector.yml`)** — Generates repository contribution metrics using `gitinspector`.
@@ -65,9 +67,9 @@ Every push and pull request targeting `main` triggers six automated checks:
 ## How Learners Use This Template
 
 1. **Fork or use as a template** to start a new C/embedded activity project.
-2. **Document Requirements (`1_Requirements/`)** using 4W's & 1H, SWOT, and numbered HLR/LLR tables before writing code.
-3. **Model Design (`2_Design/`)** with structural and behavioural diagrams mapped to your requirements.
-4. **Implement & Test (`3_Implementation/`, `4_TestPlan/`)** with modular headers/sources, Unity unit tests, and traceable test IDs.
+2. **Document Requirements (`Traditional_SDLC/1_Requirements/`)** using 4W's & 1H, SWOT, and numbered HLR/LLR tables before writing code.
+3. **Model Design (`Traditional_SDLC/2_Design/`)** with structural and behavioural diagrams mapped to your requirements.
+4. **Implement & Test (`Traditional_SDLC/3_Implementation/`, `Traditional_SDLC/4_TestPlan/`)** with modular headers/sources, Unity unit tests, and traceable test IDs.
 5. **Verify via CI** — push to GitHub and ensure all build, static, dynamic, and coverage checks pass.
 
 ---
@@ -76,7 +78,7 @@ Every push and pull request targeting `main` triggers six automated checks:
 
 This repository intentionally preserves both paradigms so learners can compare them directly:
 
-1. **Explore Traditional SDLC (`1_Requirements/` → `4_TestPlan/`):** See how sequential phase folders organize requirements, design, C implementation, and test plans.
+1. **Explore Traditional SDLC (`Traditional_SDLC/1_Requirements/` → `Traditional_SDLC/4_TestPlan/`):** See how sequential phase folders organize requirements, design, C implementation, and test plans.
 2. **Explore AI-DLC & SDD ([`AI_DLC/`](AI_DLC/README.md)):**
    - [Traditional SDLC vs. AI-DLC Comparison](AI_DLC/SDLC_vs_AIDLC_Comparison.md) — what changes and **what remains essential**.
    - [Spec-Driven Development (SDD) Best Practices](AI_DLC/SDD_Best_Practices.md) — writing testable specs before coding.

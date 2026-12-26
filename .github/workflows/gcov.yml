@@ -29,6 +29,6 @@ jobs:
     - name: Install gcov 
       run: sudo apt -y install gcovr
     - name: make coverage
-      run: make -C 3_Implementation/ coverageCheck
+      run: make -C Traditional_SDLC/3_Implementation/ coverageCheck
     - name: GCov only
-      run:  gcovr -r . --filter 3_Implementation/src/
+      run:  gcovr -r . --filter Traditional_SDLC/3_Implementation/src/

@@ -12,7 +12,7 @@ audience: [Engineers, Learners, Reviewers]
 
 # Living Documentation & AI-DLC Practices
 
-Traditional SDLC documentation (`1_Requirements/`, `2_Design/`, `4_TestPlan/`) often goes stale the moment code changes. Adopting **Living Documentation** practices (inspired by `docs-kit`) keeps specs, design notes, and test plans honest as the codebase evolves.
+Traditional SDLC documentation (`Traditional_SDLC/1_Requirements/`, `Traditional_SDLC/2_Design/`, `Traditional_SDLC/4_TestPlan/`) often goes stale the moment code changes. Adopting **Living Documentation** practices (inspired by `docs-kit`) keeps specs, design notes, and test plans honest as the codebase evolves.
 
 ---
 
@@ -29,8 +29,8 @@ owner-role: Engineering Lead
 last-updated: 2026-12-26
 last-verified-commit:    # commit SHA where doc was last confirmed accurate
 watch-paths:
-  - 3_Implementation/inc/**
-  - 3_Implementation/src/**
+  - Traditional_SDLC/3_Implementation/inc/**
+  - Traditional_SDLC/3_Implementation/src/**
 audience: [Engineers, Learners]
 ---
 ```
@@ -47,10 +47,10 @@ Map code paths to the specs/docs that must be reviewed when they change:
 
 | Code Path Pattern | Documents / Specs to Review |
 |---|---|
-| `3_Implementation/inc/**`, `3_Implementation/src/**` | `AI_DLC/specs/calculator.spec.md`, `2_Design/Readme.md` |
-| `3_Implementation/project_main.c` | `AI_DLC/specs/calculator.spec.md`, `Readme.md` |
-| `3_Implementation/test/**` | `4_TestPlan/readme.md`, `AI_DLC/specs/calculator.spec.md` |
-| `3_Implementation/Makefile` | `Readme.md`, `docs/index.html` |
+| `Traditional_SDLC/3_Implementation/inc/**`, `Traditional_SDLC/3_Implementation/src/**` | `AI_DLC/specs/calculator.spec.md`, `Traditional_SDLC/2_Design/Readme.md` |
+| `Traditional_SDLC/3_Implementation/project_main.c` | `AI_DLC/specs/calculator.spec.md`, `Readme.md` |
+| `Traditional_SDLC/3_Implementation/test/**` | `Traditional_SDLC/4_TestPlan/readme.md`, `AI_DLC/specs/calculator.spec.md` |
+| `Traditional_SDLC/3_Implementation/Makefile` | `Readme.md`, `docs/index.html` |
 | `.github/workflows/**` | `Readme.md`, `docs/index.html` |
 
 The [Pull Request Template](../.github/pull_request_template.md) reminds contributors to check this Impact Map on every PR.
