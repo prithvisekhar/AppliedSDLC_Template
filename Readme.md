@@ -80,8 +80,9 @@ This repository intentionally preserves both paradigms so learners can compare t
 2. **Explore AI-DLC & SDD ([`AI_DLC/`](AI_DLC/README.md)):**
    - [Traditional SDLC vs. AI-DLC Comparison](AI_DLC/SDLC_vs_AIDLC_Comparison.md) — what changes and **what remains essential**.
    - [Spec-Driven Development (SDD) Best Practices](AI_DLC/SDD_Best_Practices.md) — writing testable specs before coding.
+   - [Living Documentation Practices](AI_DLC/Living_Docs_Practices.md) — `watch-paths` staleness tracking, Impact Maps, Evidence Tagging, Effort Budgets, and ADRs.
    - [Worked Calculator Spec](AI_DLC/specs/calculator.spec.md) — turning `TBD` templates into verifiable contracts.
-   - [Branch → Review → PR → Merge Workflow](AI_DLC/workflows/branch_review_pr_merge.md) — practicing disciplined AI-assisted delivery.
+   - [Branch → Review → PR → Merge Workflow](AI_DLC/workflows/branch_review_pr_merge.md) — practicing disciplined AI-assisted delivery with [`.github/pull_request_template.md`](.github/pull_request_template.md).
 3. **Practice on Open Issues:** Pick a tagged issue from [GitHub Issues](https://github.com/prithvisekhar/AppliedSDLC_Template/issues) and evolve it via a spec-driven Pull Request.
 
 ---
