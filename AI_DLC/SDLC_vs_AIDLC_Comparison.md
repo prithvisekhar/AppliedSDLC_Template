@@ -11,7 +11,7 @@ This guide maps the **traditional SDLC structure** already present in this repos
 | **1. Requirements** | Static markdown templates (`1_Requirements/Readme.md`) with 4W1H, SWOT, and HLR/LLR tables—often left `TBD` until late. | **Spec-Driven Development (SDD):** Concise, testable specification (`*.spec.md`) with explicit inputs, outputs, error contracts, and non-goals before prompting. | `1_Requirements/Readme.md` ↔ `AI_DLC/specs/calculator.spec.md` |
 | **2. Design** | Manual HLD/LLD diagrams (`2_Design/Readme.md`) created separately from code. | **Architecture-as-Context:** Lightweight Mermaid diagrams + repository context/rules so both humans and AI agents respect module boundaries. | `2_Design/Readme.md` ↔ `AI_DLC/specs/calculator.spec.md` |
 | **3. Implementation** | Manual coding in `3_Implementation/` (`inc/`, `src/`, `project_main.c`). | **Human-in-the-Loop Agentic Coding:** Small, spec-scoped changes on a feature branch; human steers architecture and reviews every diff. | `3_Implementation/` |
-| **4. Testing & QA** | Manual test plan table (`4_TestPlan/readme.md`) + hand-written Unity tests (`test_calculator_operations.c`). | **Contract-Driven Verification:** Acceptance criteria in the spec map 1:1 to automated Unity tests, `cppcheck`, `valgrind`, and `gcovr` gates. | `4_TestPlan/readme.md` ↔ `.github/workflows/*.yml` |
+| **4. Testing & QA** | Manual test plan table (`4_TestPlan/readme.md`) + hand-written Unity tests (`test_calculator_operations.c`). | **Contract-Driven Verification:** Acceptance criteria in the spec map to automated Unity tests; `cppcheck` and `valgrind` gate the build and `gcovr` reports coverage. | `4_TestPlan/readme.md` ↔ `.github/workflows/*.yml` |
 | **5. Delivery** | Direct commits or ad-hoc pushes. | **Branch → Self/AI Review → CI Gates → PR → Human Review → Merge** with traceable issue links. | `AI_DLC/workflows/branch_review_pr_merge.md` |
 
 ---
@@ -30,10 +30,10 @@ Even with AI coding assistants, **five fundamentals never go away**:
 
 ## 3. Case Study: Applying AI-DLC to Issues Found in This Repo
 
-During the review of `AppliedSDLC_Template`, several real defects were logged as GitHub Issues (e.g., `#4`–`#8`):
+During the review of `AppliedSDLC_Template`, several real defects were logged as upstream GitHub Issues and left in as [exercises](../EXERCISES.md):
 - `Makefile` double `.out` extension and non-portable `<stdio_ext.h>`.
 - `divide()` returning `0` on divide-by-zero (ambiguous with `0 / N`).
-- `scanf` infinite loop on non-numeric input in `project_main.c`.
+- Unchecked `scanf` in `project_main.c`: bad input reuses old values and end of input loops forever.
 - Outdated GitHub Actions (`actions/checkout@v2`, Python 2 in `gitinspector.yml`).
 
 In **Traditional SDLC**, these often sit undiscovered in stubbed `TBD` docs.  

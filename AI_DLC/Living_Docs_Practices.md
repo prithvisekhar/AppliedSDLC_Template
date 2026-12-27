@@ -36,7 +36,7 @@ audience: [Engineers, Learners]
 ```
 
 **Why this matters:**
-- When any file matching `watch-paths` changes after `last-verified-commit`, the document is flagged `Stale` instead of silently lying to future readers or AI agents.
+- When any file matching `watch-paths` changes after `last-verified-commit`, a reviewer marks the document `Stale` (nothing automates this) instead of letting it lie to future readers or AI agents.
 - **Human Approval Rule:** AI agents may create or refresh a document as `Skeleton` or `Draft`, but **only a human** sets `status: Reviewed`.
 
 ---

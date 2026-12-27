@@ -58,4 +58,6 @@ Provide a modular, CLI-driven integer calculator in C supporting basic arithmeti
 | `SPEC-CALC-02` | Unity unit test | `test_subtract()` in `3_Implementation/test/test_calculator_operations.c` |
 | `SPEC-CALC-03` | Unity unit test | `test_multiply()` in `3_Implementation/test/test_calculator_operations.c` |
 | `SPEC-CALC-04` | Unity unit test | `test_divide()` in `3_Implementation/test/test_calculator_operations.c` |
-| `SPEC-CALC-05` | CLI / unit test | `valid_operation()` in `3_Implementation/project_main.c` |
+| `SPEC-CALC-05` | Not Evidenced | No test yet ([exercise 3](../../EXERCISES.md)) |
+
+The tests above are deliberately thin and do not cover every edge case in section 2 ([exercise 2](../../EXERCISES.md)).

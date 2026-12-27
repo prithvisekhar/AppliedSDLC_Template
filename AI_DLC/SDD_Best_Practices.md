@@ -46,7 +46,7 @@ Assign short IDs (`SPEC-CALC-01` .. `SPEC-CALC-05`) and reference them in:
 - One issue/spec per branch → review → PR → merge.
 
 ### 6. Keep Specs Honest with Living Documentation Rules
-- Add YAML frontmatter with `watch-paths` and `status` (`Skeleton | Draft | Reviewed | Stale`) so docs flag staleness when watched code changes.
+- Add YAML frontmatter with `watch-paths` and `status` (`Skeleton | Draft | Reviewed | Stale`) so reviewers know which docs to re-check when watched code changes.
 - Tag claims with `[Code]`, `[Config]`, or `[Doc]`, mark gaps as `"Not Evidenced"`, and **never auto-mark AI-generated docs as `Reviewed`** (see [`Living_Docs_Practices.md`](Living_Docs_Practices.md)).
 
 ---
@@ -58,4 +58,4 @@ Assign short IDs (`SPEC-CALC-01` .. `SPEC-CALC-05`) and reference them in:
 | **Vibe-coding without a spec** | AI guesses requirements and silently invents behavior | Write `*.spec.md` with acceptance criteria first |
 | **Skipping unit tests** | Regressions slip into `main` undetected | Require Unity test cases for every spec requirement |
 | **Giant multi-concern PRs** | Hard for humans to review; hides subtle bugs | Scope each branch to one issue or spec section |
-| **Ignoring static/dynamic tools** | Subtle UB or memory leaks in C go unnoticed | Gate every PR on `cppcheck`, `valgrind`, and `gcovr` |
+| **Ignoring static/dynamic tools** | Subtle UB or memory leaks in C go unnoticed | Gate every PR on `cppcheck` and `valgrind`; read the `gcovr` report |

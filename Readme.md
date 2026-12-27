@@ -11,6 +11,8 @@
 
 An activity-based learning template demonstrating a structured **Software Development Life Cycle (SDLC)** workflow using a modular C Calculator application, complete with automated GitHub Actions CI for build verification, static analysis, dynamic memory checking, unit testing, and code coverage.
 
+**This branch is the exercise.** Fork it and work through [EXERCISES.md](EXERCISES.md); some things are blank or broken on purpose, including the red Git Inspector badge. Answers are on the [`solutions` branch](https://github.com/prithvisekhar/AppliedSDLC_Template/tree/solutions).
+
 ---
 
 ## Repository Structure
@@ -57,14 +59,14 @@ Every push and pull request targeting `main` triggers six automated checks:
 2. **Unit Testing (`unity.yml`)** — Runs the Unity test suite (`test/test_calculator_operations.c`) via `make test`.
 3. **Static Analysis (`cppcheck.yml`)** — Scans `3_Implementation` with `cppcheck` for static defects.
 4. **Dynamic Analysis (`CodeQuality_Dynamic.yml`)** — Executes `Test_Calculator.out` under `valgrind` to detect memory leaks and invalid accesses.
-5. **Code Coverage (`gcov.yml`)** — Compiles with coverage instrumentation (`make coverageCheck`) and reports coverage via `gcovr`.
+5. **Code Coverage (`gcov.yml`)** — Compiles with coverage instrumentation (`make coverageCheck`) and reports line coverage of `src/` via `gcovr`. It has no threshold, so low coverage does not fail the check.
 6. **Contribution Check (`gitinspector.yml`)** — Generates repository contribution metrics using `gitinspector`.
 
 ---
 
 ## How Learners Use This Template
 
-1. **Fork or use as a template** to start a new C/embedded activity project.
+1. **Fork** the repository and follow [EXERCISES.md](EXERCISES.md).
 2. **Document Requirements (`1_Requirements/`)** using 4W's & 1H, SWOT, and numbered HLR/LLR tables before writing code.
 3. **Model Design (`2_Design/`)** with structural and behavioural diagrams mapped to your requirements.
 4. **Implement & Test (`3_Implementation/`, `4_TestPlan/`)** with modular headers/sources, Unity unit tests, and traceable test IDs.
@@ -83,7 +85,7 @@ This repository intentionally preserves both paradigms so learners can compare t
    - [Living Documentation Practices](AI_DLC/Living_Docs_Practices.md) — `watch-paths` staleness tracking, Impact Maps, Evidence Tagging, Effort Budgets, and ADRs.
    - [Worked Calculator Spec](AI_DLC/specs/calculator.spec.md) — turning `TBD` templates into verifiable contracts.
    - [Branch → Review → PR → Merge Workflow](AI_DLC/workflows/branch_review_pr_merge.md) — practicing disciplined AI-assisted delivery with [`.github/pull_request_template.md`](.github/pull_request_template.md).
-3. **Practice on Open Issues:** Pick a tagged issue from [GitHub Issues](https://github.com/prithvisekhar/AppliedSDLC_Template/issues) and evolve it via a spec-driven Pull Request.
+3. **Practice:** Pick an exercise from [EXERCISES.md](EXERCISES.md) and solve it with a spec-driven Pull Request.
 
 ---
 
