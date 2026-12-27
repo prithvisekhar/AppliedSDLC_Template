@@ -49,6 +49,24 @@ Assign short IDs (`SPEC-CALC-01` .. `SPEC-CALC-05`) and reference them in:
 - Add YAML frontmatter with `watch-paths` and `status` (`Skeleton | Draft | Reviewed | Stale`) so reviewers know which docs to re-check when watched code changes.
 - Tag claims with `[Code]`, `[Config]`, or `[Doc]`, mark gaps as `"Not Evidenced"`, and **never auto-mark AI-generated docs as `Reviewed`** (see [`Living_Docs_Practices.md`](Living_Docs_Practices.md)).
 
+### 7. Review Whether Any Component Belongs in Rust
+During design and review, go through the components and ask whether any would benefit from being implemented in, or made to run in, Rust. "No" is a normal answer.
+
+**Signs it may help:**
+- It parses untrusted input (files, network, user text).
+- It has a history of memory-safety or undefined-behaviour defects.
+- It is concurrent and data races are a real risk.
+- Profiling shows it is a bottleneck in a slower language such as Python.
+
+**Signs to leave it alone:**
+- It is small, stable and well tested.
+- The target lacks a supported Rust toolchain, or a required vendor library or certification is C only.
+- The team cannot yet review or maintain Rust.
+
+**If it may help:** measure first, move one component behind its existing interface (C ABI with `extern "C"`, or PyO3 for Python), keep the same spec and tests passing, and record the decision in an ADR.
+
+Example: this calculator's input handling and overflow checks are the kind of code Rust protects, but it is so small that fixing the C is the better choice.
+
 ---
 
 ## Common Anti-Patterns to Avoid
