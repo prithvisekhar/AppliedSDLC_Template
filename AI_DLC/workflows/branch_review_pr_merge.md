@@ -11,7 +11,7 @@ Issue / Spec ──▶ Feature Branch ──▶ AI-Assisted Implement ──▶ 
 ```
 
 ### 1. Pick an Issue or Write a Spec
-- Select an open GitHub Issue (e.g., `#4`–`#8`) or draft a new spec in `AI_DLC/specs/`.
+- Select an [exercise](../../EXERCISES.md) or draft a new spec in `AI_DLC/specs/`.
 - Confirm acceptance criteria and non-goals before writing code.
 
 ### 2. Create a Focused Branch
@@ -38,7 +38,7 @@ git checkout -b feat/your-topic
 
 ### 5. Open a Pull Request
 - Push your branch: `git push -u origin feat/your-topic`
-- Open a PR targeting `main` referencing the issue (`Closes #<id>`) and summarizing:
+- Open a PR targeting `main` (in a fork, make sure the base is your own repository) naming the exercise and summarizing:
   - **What changed** and **why**
   - **Spec / Requirements verified**
   - **How it was tested**
