@@ -22,3 +22,8 @@ int divide(int operand1, int operand2)
     else
         return operand1 / operand2;
 }
+
+int valid_operation(int operation)
+{
+    return ((ADD <= operation) && (EXIT >= operation)) ? VALID : INVALID;
+}

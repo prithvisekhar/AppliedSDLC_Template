@@ -15,6 +15,8 @@ unity/unity.c\
 
 TEST_OUTPUT = $(BUILD)/Test_$(PROJECT_NAME).out
 
+CFLAGS = -std=c11 -Wall -Wextra -Wpedantic
+
 # All include folders with header files
 INC	= -Iinc\
 -Iunity\
@@ -37,23 +39,24 @@ $(PROJECT_NAME):all
 .PHONY: run clean test doc all
 
 all: $(SRC) $(BUILD)
-	gcc $(SRC) $(INC) -o $(PROJECT_OUTPUT).out
+	gcc $(CFLAGS) $(SRC) $(INC) -o $(PROJECT_OUTPUT)
 
 # Call `make run` to run the application
 run:$(PROJECT_NAME)
-	./$(PROJECT_OUTPUT).out
+	./$(PROJECT_OUTPUT)
 
 # Document the code using Doxygen
 #doc:
 #	make -C ./documentation
 
 # Build and run the unit tests
-test:$(BUILD)
-	gcc $(TEST_SRC) $(INC) -o $(TEST_OUTPUT)
+test:all
+	gcc $(CFLAGS) $(TEST_SRC) $(INC) -o $(TEST_OUTPUT)
 	./$(TEST_OUTPUT)
+	sh test/test_cli.sh ./$(PROJECT_OUTPUT)
 #Coverage
 coverageCheck:$(BUILD)
-	g++ -fprofile-arcs -ftest-coverage -fPIC -O0 $(TEST_SRC) $(INC) -o $(TEST_OUTPUT)
+	gcc --coverage -O0 $(CFLAGS) $(TEST_SRC) $(INC) -o $(TEST_OUTPUT)
 	./$(TEST_OUTPUT)
 
 # Remove all the built files, invoke by `make clean`
@@ -62,4 +65,4 @@ clean:
 
 # Create new build folder if not present
 $(BUILD):
-	mkdir build
+	mkdir -p $(BUILD)

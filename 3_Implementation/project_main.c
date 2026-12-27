@@ -1,27 +1,17 @@
+#include <errno.h>
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 #include <calculator_operations.h>
 
-/* Status of the operation requested */
-#define VALID   (1)
-#define INVALID (0)
-
-/* Calculator operation requested by user*/
-unsigned int calculator_operation = 0;
-
-/* Operands on which calculation is performed */
-int calculator_operand1 = 0;
-int calculator_operand2 = 0;
-
-/* Valid operations */
-enum operations{ ADD=1, SUBTRACT, MULTIPLY, DIVIDE, EXIT };
-
-/* Display the menu of operations supported */
+/* Display the menu, run one operation */
 void calculator_menu(void);
-/* Verifies the requested operations validity */
-int valid_operation(int operation);
 
 
 /* Start of the application */
-int main(int argc, char *argv[])
+int main(void)
 {
     printf("\n****Calculator****\n");
     while(1)
@@ -30,83 +20,120 @@ int main(int argc, char *argv[])
     }
 }
 
+/* Reads one line. Exits the program at end of input. */
+static void read_line(char *line, int size)
+{
+    int c;
+
+    if(NULL == fgets(line, size, stdin))
+    {
+        printf("\nEnd of input. Exiting the Application\n");
+        exit(0);
+    }
+    if(NULL == strchr(line, '\n'))
+    {
+        /* Drop the rest of an over-long line so it is not read as the next answer */
+        while((c = getchar()) != '\n' && c != EOF) { }
+        line[0] = '\0';
+    }
+}
+
+/* Reads exactly `count` integers from one line. Returns 0 if the line is anything else. */
+static int read_ints(int *values, int count)
+{
+    char line[128];
+    char *cursor = line;
+    char *end;
+    long value;
+    int i;
+
+    read_line(line, sizeof line);
+    for(i = 0; i < count; i++)
+    {
+        errno = 0;
+        value = strtol(cursor, &end, 10);
+        if(end == cursor || errno == ERANGE || value < INT_MIN || value > INT_MAX)
+            return 0;
+        values[i] = (int)value;
+        cursor = end;
+    }
+    return cursor[strspn(cursor, " \t\r\n")] == '\0';
+}
+
+static void wait_for_enter(void)
+{
+    char line[128];
+
+    printf("\nEnter to continue\n");
+    read_line(line, sizeof line);
+}
+
 void calculator_menu(void)
 {
+    int operation;
+    int operands[2];
+    int a, b;
+    long long result = 0;
+    char symbol = '?';
+
     printf("\nAvailable Operations\n");
     printf("\n1. Add\n2. Subtract\n3. Multiply\n4. Divide\n5. Exit");
     printf("\n\tEnter your choice\n");
-   
-     // __fpurge(stdin);
-    scanf("%d", &calculator_operation);
 
-    if(EXIT == calculator_operation)
+    if(!read_ints(&operation, 1))
+    {
+        printf("\n\tInvalid input\n");
+        return;
+    }
+    if(EXIT == operation)
     {
         printf("\nThank you. Exiting the Application\n");
         exit(0);
     }
-
-    if(INVALID != valid_operation(calculator_operation))
+    if(INVALID == valid_operation(operation))
     {
-        printf("\n\tEnter your Numbers with space between them\n");
-        // __fpurge(stdin);
-        scanf("%d %d", &calculator_operand1, &calculator_operand2);
-    }
-    else
-    {
-        printf("\n\t---Wrong choice---\nEnter to continue\n");
-        // __fpurge(stdin);
-        getchar();
+        printf("\n\t---Wrong choice---\n");
         return;
-        
     }
-    switch(calculator_operation)
-    {
-        case ADD:
-            printf("\n\t%d + %d = %d\nEnter to continue", 
-            calculator_operand1, 
-            calculator_operand2,
-            add(calculator_operand1, calculator_operand2));
-            
-            // __fpurge(stdin);
-            getchar();
-            break;
-        case SUBTRACT:
-            printf("\n\t%d - %d = %d\nEnter to continue", 
-            calculator_operand1, 
-            calculator_operand2,
-            subtract(calculator_operand1, calculator_operand2));
-            
-            // __fpurge(stdin);
-            getchar();
-            break;
-        case MULTIPLY:
-            printf("\n\t%d * %d = %d\nEnter to continue", 
-            calculator_operand1, 
-            calculator_operand2,
-            multiply(calculator_operand1, calculator_operand2));
-            
-            // __fpurge(stdin);
-            getchar();
-            break;
-        case DIVIDE:
-            printf("\n\t%d / %d = %d\nEnter to continue", 
-            calculator_operand1, 
-            calculator_operand2,
-            divide(calculator_operand1, calculator_operand2));
-            
-            // __fpurge(stdin);
-            getchar();
-            break;
-        case 5:
-            exit(0);
-            break;
-        default:
-            printf("\n\t---It should never come here---\n");
-    }
-}
 
-int valid_operation(int operation)
-{
-    /* Check if the operation is a valid operation */
-    return ((ADD <= operation) && (EXIT >= operation)) ? VALID: INVALID;
+    printf("\n\tEnter your Numbers with space between them\n");
+    if(!read_ints(operands, 2))
+    {
+        printf("\n\tInvalid input\n");
+        return;
+    }
+    a = operands[0];
+    b = operands[1];
+
+    if(DIVIDE == operation && 0 == b)
+    {
+        printf("\n\tCannot divide by zero");
+        wait_for_enter();
+        return;
+    }
+
+    /* Compute wide first: the library functions require an in-range result */
+    switch(operation)
+    {
+        case ADD:      result = (long long)a + b; symbol = '+'; break;
+        case SUBTRACT: result = (long long)a - b; symbol = '-'; break;
+        case MULTIPLY: result = (long long)a * b; symbol = '*'; break;
+        case DIVIDE:   result = (long long)a / b; symbol = '/'; break;
+    }
+    if(result < INT_MIN || result > INT_MAX)
+    {
+        printf("\n\tResult is out of range");
+        wait_for_enter();
+        return;
+    }
+
+    switch(operation)
+    {
+        case ADD:      result = add(a, b);      break;
+        case SUBTRACT: result = subtract(a, b); break;
+        case MULTIPLY: result = multiply(a, b); break;
+        case DIVIDE:   result = divide(a, b);   break;
+    }
+    printf("\n\t%d %c %d = %d", a, symbol, b, (int)result);
+    wait_for_enter();
 }

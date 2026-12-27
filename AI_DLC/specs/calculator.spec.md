@@ -9,6 +9,7 @@ watch-paths:
   - 3_Implementation/src/calculator_operations.c
   - 3_Implementation/project_main.c
   - 3_Implementation/test/test_calculator_operations.c
+  - 3_Implementation/test/test_cli.sh
 audience: [Engineers, Learners]
 ---
 
@@ -36,14 +37,16 @@ Provide a modular, CLI-driven integer calculator in C supporting basic arithmeti
 | `SPEC-CALC-01` | `int add(int a, int b)` | Returns `a + b` | Positive, negative, and zero operands |
 | `SPEC-CALC-02` | `int subtract(int a, int b)` | Returns `a - b` | `a < b` (negative result), `a == b` (`0`) |
 | `SPEC-CALC-03` | `int multiply(int a, int b)` | Returns `a * b` | Multiplying by `0`, negative operands |
-| `SPEC-CALC-04` | `int divide(int a, int b)` | Returns integer quotient `a / b` when `b != 0`; returns `0` when `b == 0` (current baseline; see Issue `#8` for explicit error status evolution) | `b == 0`, negative dividend/divisor |
+| `SPEC-CALC-04` | `int divide(int a, int b)` | Returns integer quotient `a / b` when `b != 0`; returns `0` when `b == 0`; the CLI reports that case as an error ([ADR-0001](../decisions/ADR-0001-arithmetic-errors.md)) | `b == 0`, negative dividend/divisor |
 | `SPEC-CALC-05` | `valid_operation(int op)` | Returns `VALID (1)` for `1..5`, `INVALID (0)` otherwise | `op <= 0`, `op > 5` |
 
 ---
 
 ## 3. Quality & Portability Constraints
 
-- **Portability:** Must use standard C library headers (`<stdio.h>`, `<stdlib.h>`). Avoid OS-specific headers such as `<stdio_ext.h>` (tracked in Issue `#4`).
+- **Portability:** Must use standard C library headers (`<stdio.h>`, `<stdlib.h>`). Avoid OS-specific headers such as `<stdio_ext.h>`.
+- **Range:** results must fit in `int`; the CLI rejects anything else (ADR-0001).
+- **Input:** anything other than the expected integers prints `Invalid input`; end of input exits.
 - **Build:** `make -C 3_Implementation all` and `make -C 3_Implementation test` must exit `0`.
 - **Static Analysis:** `cppcheck 3_Implementation` reports zero errors.
 - **Dynamic Analysis:** `valgrind ./3_Implementation/build/Test_Calculator.out` reports zero memory leaks or invalid reads/writes.
@@ -58,6 +61,6 @@ Provide a modular, CLI-driven integer calculator in C supporting basic arithmeti
 | `SPEC-CALC-02` | Unity unit test | `test_subtract()` in `3_Implementation/test/test_calculator_operations.c` |
 | `SPEC-CALC-03` | Unity unit test | `test_multiply()` in `3_Implementation/test/test_calculator_operations.c` |
 | `SPEC-CALC-04` | Unity unit test | `test_divide()` in `3_Implementation/test/test_calculator_operations.c` |
-| `SPEC-CALC-05` | Not Evidenced | No test yet ([exercise 3](../../EXERCISES.md)) |
+| `SPEC-CALC-05` | Unity unit test | `test_valid_operation()` in `3_Implementation/test/test_calculator_operations.c` |
 
-The tests above are deliberately thin and do not cover every edge case in section 2 ([exercise 2](../../EXERCISES.md)).
+CLI error handling is checked by `3_Implementation/test/test_cli.sh`.

@@ -2,9 +2,9 @@ name: C/C++ CI - Build Status
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, solutions ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, solutions ]
 
 permissions:
   contents: read
@@ -15,6 +15,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: make
       run: make -C 3_Implementation/ all

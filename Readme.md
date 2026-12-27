@@ -11,7 +11,7 @@
 
 An activity-based learning template demonstrating a structured **Software Development Life Cycle (SDLC)** workflow using a modular C Calculator application, complete with automated GitHub Actions CI for build verification, static analysis, dynamic memory checking, unit testing, and code coverage.
 
-**This branch is the exercise.** Fork it and work through [EXERCISES.md](EXERCISES.md); some things are blank or broken on purpose, including the red Git Inspector badge. Answers are on the [`solutions` branch](https://github.com/prithvisekhar/AppliedSDLC_Template/tree/solutions).
+**This is the `solutions` branch:** one way to solve the [exercises](EXERCISES.md). Try them on [`main`](https://github.com/prithvisekhar/AppliedSDLC_Template/tree/main) first. The badges above show `main`.
 
 ---
 
@@ -42,7 +42,7 @@ make all
 # Run the interactive CLI calculator
 make run
 
-# Run Unity unit tests
+# Run Unity unit tests and CLI checks
 make test
 
 # Clean build artifacts
@@ -56,10 +56,10 @@ make clean
 Every push and pull request targeting `main` triggers six automated checks:
 
 1. **Build (`c-cpp.yml`)** — Compiles `project_main.c` and `src/calculator_operations.c` via `make all`.
-2. **Unit Testing (`unity.yml`)** — Runs the Unity test suite (`test/test_calculator_operations.c`) via `make test`.
+2. **Unit Testing (`unity.yml`)** — Runs the Unity test suite and `test/test_cli.sh` via `make test`.
 3. **Static Analysis (`cppcheck.yml`)** — Scans `3_Implementation` with `cppcheck` for static defects.
 4. **Dynamic Analysis (`CodeQuality_Dynamic.yml`)** — Executes `Test_Calculator.out` under `valgrind` to detect memory leaks and invalid accesses.
-5. **Code Coverage (`gcov.yml`)** — Compiles with coverage instrumentation (`make coverageCheck`) and reports line coverage of `src/` via `gcovr`. It has no threshold, so low coverage does not fail the check.
+5. **Code Coverage (`gcov.yml`)** — Compiles with coverage instrumentation (`make coverageCheck`) and reports line coverage of `src/` via `gcovr`, failing below 100%.
 6. **Contribution Check (`gitinspector.yml`)** — Generates repository contribution metrics using `gitinspector`.
 
 ---

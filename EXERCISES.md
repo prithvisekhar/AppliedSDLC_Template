@@ -1,5 +1,7 @@
 # Exercises
 
+> **You are on the `solutions` branch.** The text below describes the exercises on `main`. Where to look for each answer: 1 `Makefile` and the header; 2 `project_main.c`, `test/`, [ADR-0001](AI_DLC/decisions/ADR-0001-arithmetic-errors.md); 3 `test_valid_operation` and the spec; 4 the three numbered folders; 5 `.github/workflows/`; 6 `CONTRIBUTING.md` and `.github/ISSUE_TEMPLATE/`.
+
 `main` is the practice branch. It builds and its tests pass, but it has gaps and defects **left in on purpose** for you to fix. Answers are on the [`solutions` branch](https://github.com/prithvisekhar/AppliedSDLC_Template/tree/solutions). Try first, then compare.
 
 **Who this is for:** learners who can read basic C and have used Git (clone, commit, push).

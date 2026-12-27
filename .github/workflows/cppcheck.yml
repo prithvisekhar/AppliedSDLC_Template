@@ -2,9 +2,9 @@ name: Code Quality - Static Code - Cppcheck
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, solutions ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, solutions ]
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: Install cppcheck
       run: sudo apt -y install cppcheck
     - name: Run cppcheck

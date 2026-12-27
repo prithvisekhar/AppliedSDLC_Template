@@ -3,12 +3,24 @@
 * Calculator application with 4 mathematical operations
 *
 */
-#ifndef __CALCULATOR_OPERATIONS_H__
-#define __CALCULATOR_OPERATIONS_H__
+#ifndef CALCULATOR_OPERATIONS_H
+#define CALCULATOR_OPERATIONS_H
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdio_ext.h>
+/* Status of the operation requested */
+#define VALID   (1)
+#define INVALID (0)
+
+/* Valid operations */
+enum operations{ ADD=1, SUBTRACT, MULTIPLY, DIVIDE, EXIT };
+
+/**
+* Verifies the requested menu choice
+* @param[in] operation
+* @return VALID for ADD..EXIT, INVALID otherwise
+*/
+int valid_operation(int operation);
+
+/* The arithmetic functions require a result that fits in int; callers check first (ADR-0001). */
 
 /**
 *  adds the operand1 and operand2 and returns the result
@@ -40,8 +52,8 @@ int multiply(int operand1, int operand2);
 * @param[in] operand1 
 * @param[in] operand2 
 * @return integer value of the operand1 / operand2
-* @note returns 0 for divide by 0 error
+* @note returns 0 when operand2 is 0
 */
 int divide(int operand1, int operand2);
 
-#endif  /* #define __CALCULATOR_OPERATIONS_H__ */
+#endif  /* CALCULATOR_OPERATIONS_H */
