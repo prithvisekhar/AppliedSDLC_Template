@@ -17,6 +17,8 @@
 
 Issues are not copied to forks, so everything you need is below. The issue links point to the upstream discussion.
 
+Prefer Python or Rust? See [Tips for Python and Rust](AI_DLC/Other_Languages.md). The exercises and CI here are C.
+
 ## The exercises
 
 ### 1. Portable build ([#4](https://github.com/prithvisekhar/AppliedSDLC_Template/issues/4)), easy
